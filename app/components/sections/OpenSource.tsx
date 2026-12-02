@@ -35,6 +35,14 @@ const items: Item[] = [
     meta: "Kotlin · Jetpack Compose · ML Kit · MIT",
   },
   {
+    name: "Animated Login Page",
+    href: "/projects/animated-login-page",
+    internal: true,
+    description:
+      "Animated sign-in page whose characters follow the cursor, lean in while you type and throw confetti on success. Plain HTML, CSS and JavaScript with inline SVG, no build step.",
+    meta: "JavaScript · SVG · MIT",
+  },
+  {
     name: "Resume Builder",
     logo: "/logos/resume-builder.png",
     href: "/projects/resume-builder",

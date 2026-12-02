@@ -8,7 +8,7 @@ import { AUTHOR, pageMetadata } from "@/lib/seo";
 import { CONTENT_DATES } from "@/data/updated";
 
 const description =
-  "Open source by Nevil Krishna K: TMPlayer, TapTL, LangSync, Resume Builder, Sway dotfiles, a Gmail cleanup CLI and a Next.js on Cloudflare guide.";
+  "Open source by Nevil Krishna K: TMPlayer, TapTL, LangSync, Resume Builder, an animated login page, Sway dotfiles, a Gmail cleanup CLI and a Cloudflare guide.";
 
 export const metadata = pageMetadata({
   title: "Open Source",
