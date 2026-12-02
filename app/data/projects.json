@@ -372,7 +372,7 @@
     "slug": "animated-login-page",
     "title": "Animated Login Page",
     "description": "A login page where the characters follow your cursor, react to what you type and throw confetti when you sign in, in plain HTML, CSS and JavaScript.",
-    "tagline": "An open-source animated login page with characters that watch the cursor, look away from the password and celebrate a sign-in, built with inline SVG and no build step.",
+    "tagline": "An open-source animated login page. Four characters follow your cursor, lean in while you type, and throw confetti when you sign in. No build step.",
     "longDescription": [
       "Animated Login Page is a sign-in screen with a group of SVG characters on the left and a normal form on the right. The characters follow the cursor, lean toward the field you are typing in, look away when the password is revealed, and drop to a sad pose for a few seconds after a failed login. A correct sign-in ends with confetti and a short thank-you note that exists only in the demo. MIT licensed.",
       "It is vanilla HTML, CSS and JavaScript with inline SVG and no build step. The motion runs on spring physics, and the poses are 27 keyframes measured by hand from a 24 fps reference video. The form checks its fields and signs in against fake auth, the layout collapses to a single column on a phone, and every animation stops under prefers-reduced-motion."
