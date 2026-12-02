@@ -368,6 +368,41 @@
     }
   },
   {
+    "id": "237f15bb1da9674ed59a",
+    "slug": "animated-login-page",
+    "title": "Animated Login Page",
+    "description": "A login page where the characters follow your cursor, react to what you type and throw confetti when you sign in, in plain HTML, CSS and JavaScript.",
+    "tagline": "An open-source animated login page with characters that watch the cursor, look away from the password and celebrate a sign-in, built with inline SVG and no build step.",
+    "longDescription": [
+      "Animated Login Page is a sign-in screen with a group of SVG characters on the left and a normal form on the right. The characters follow the cursor, lean toward the field you are typing in, look away when the password is revealed, and drop to a sad pose for a few seconds after a failed login. A correct sign-in ends with confetti and a short thank-you note that exists only in the demo. MIT licensed.",
+      "It is vanilla HTML, CSS and JavaScript with inline SVG and no build step. The motion runs on spring physics, and the poses are 27 keyframes measured by hand from a 24 fps reference video. The form checks its fields and signs in against fake auth, the layout collapses to a single column on a phone, and every animation stops under prefers-reduced-motion."
+    ],
+    "features": [
+      "Characters follow the cursor across the page",
+      "Characters lean toward the field while you type",
+      "Characters look away when the password is revealed",
+      "A sad pose held for a few seconds after a failed login",
+      "Confetti on a successful sign-in",
+      "Field validation against a fake auth call",
+      "Mobile layout and reduced-motion support"
+    ],
+    "skills": [
+      "JavaScript",
+      "SVG",
+      "CSS"
+    ],
+    "images": [
+      "/appwrite/projects/animated-login-page-idle.png",
+      "/appwrite/projects/animated-login-page-typing.png",
+      "/appwrite/projects/animated-login-page-confetti.png"
+    ],
+    "liveUrl": "https://bak-av4.pages.dev/",
+    "githubUrl": "https://github.com/dracu-lah/animated-login-page",
+    "year": "2026",
+    "published": true,
+    "order": 5
+  },
+  {
     "id": "68569f390004aa238746",
     "slug": "resume-builder",
     "title": "Resume Builder",
@@ -431,7 +466,7 @@
     "githubUrl": "https://github.com/dracu-lah/emailsender-next",
     "year": "2025",
     "published": true,
-    "order": 5
+    "order": 6
   },
   {
     "id": "68ea0e15001093ee0469",
@@ -463,7 +498,7 @@
     "githubUrl": "https://github.com/dracu-lah/image-cropper-react/",
     "year": "2025",
     "published": true,
-    "order": 6
+    "order": 7
   },
   {
     "id": "68dd5cae003b83512ee8",
@@ -494,7 +529,7 @@
     "githubUrl": null,
     "year": "2025",
     "published": true,
-    "order": 7,
+    "order": 8,
     "concept": true
   },
   {
@@ -524,7 +559,7 @@
     "githubUrl": null,
     "year": null,
     "published": true,
-    "order": 8,
+    "order": 9,
     "concept": true
   },
   {
@@ -556,7 +591,7 @@
     "githubUrl": "https://github.com/dracu-lah/donut-react",
     "year": "2025",
     "published": true,
-    "order": 9,
+    "order": 10,
     "logo": "/logos/donut-website.png"
   },
   {
@@ -588,7 +623,7 @@
     "githubUrl": "https://github.com/dracu-lah/trello-appwrite-next",
     "year": "2023",
     "published": false,
-    "order": 10,
+    "order": 11,
     "era": "early"
   },
   {
@@ -620,7 +655,7 @@
     "githubUrl": "https://github.com/dracu-lah/notes-react",
     "year": "2024",
     "published": false,
-    "order": 11,
+    "order": 12,
     "logo": "/logos/notes-app.png",
     "era": "early"
   },
@@ -652,7 +687,7 @@
     "githubUrl": "https://github.com/dracu-lah/drum-kit",
     "year": "2022",
     "published": false,
-    "order": 13,
+    "order": 14,
     "logo": "/logos/drum-kit.png",
     "era": "early"
   },
@@ -684,7 +719,7 @@
     "githubUrl": "https://github.com/dracu-lah/Simon-Game",
     "year": "2022",
     "published": false,
-    "order": 14,
+    "order": 15,
     "era": "early"
   },
   {
@@ -715,7 +750,7 @@
     "githubUrl": "https://github.com/dracu-lah/result-management-next",
     "year": "2023",
     "published": false,
-    "order": 12,
+    "order": 13,
     "era": "early"
   },
   {
@@ -746,7 +781,7 @@
     "githubUrl": "https://github.com/dracu-lah/netflixclone-next",
     "year": "2023",
     "published": false,
-    "order": 15,
+    "order": 16,
     "era": "early"
   },
   {
@@ -776,7 +811,7 @@
     "githubUrl": "https://github.com/dracu-lah/covid19-status-tracker",
     "year": "2022",
     "published": false,
-    "order": 16,
+    "order": 17,
     "era": "early"
   }
 ]

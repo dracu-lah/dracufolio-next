@@ -34,6 +34,19 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "animated-login-page-from-a-video-saiprasad-sent",
+    title:
+      "I rebuilt an animated login page from a video a friend sent me, frame by frame",
+    seoTitle: "Animated login page in plain JS and SVG, frame by frame",
+    description:
+      "A stranger on LinkedIn helped me get interview ready. A year later I built the animated login page he sent me, with SVG, springs and frame-by-frame measuring.",
+    date: "2026-12-02",
+    tags: ["JavaScript", "SVG", "Animation", "CSS", "Career"],
+    readingMinutes: 8,
+    image: "/appwrite/projects/animated-login-page-confetti.png",
+    project: "animated-login-page",
+  },
+  {
     slug: "counting-downloads-github-cant-see-cloudflare-workers-mirror",
     title:
       "Counting downloads GitHub can't see: a Cloudflare Workers mirror, a Durable Object and what broke twice",
