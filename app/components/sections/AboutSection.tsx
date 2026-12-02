@@ -21,7 +21,7 @@ import {
   X_URL,
   YOUTUBE_URL,
 } from "@/data/contact";
-import { yearsInReact } from "@/data/experience";
+import { education, yearsInReact } from "@/data/experience";
 
 const profile = [
   { key: "Role", value: "Full Stack, Frontend and Android Developer" },
@@ -41,6 +41,10 @@ const profile = [
       "Cloudflare Workers (hosting that runs your code close to each visitor), D1, R2, OpenNext, Docker",
   },
   { key: "Also", value: "Kotlin and Jetpack Compose on Android" },
+  {
+    key: "Education",
+    value: `${education.credential}, ${education.school} (${education.period.replace(" - ", " to ")})`,
+  },
   { key: "Environment", value: "Fedora, Neovim" },
   {
     key: "Availability",

@@ -6,7 +6,18 @@
  * `stack` is a list rather than a sentence so the UI can render it as badges.
  * The same goes for every toolkit row.
  */
-export const experience = [
+export type Job = {
+  role: string;
+  company: string;
+  /** Employer logo. Self-employed work has none, so the card draws an icon chip instead. */
+  logo?: string;
+  site?: string;
+  period: string;
+  points: string[];
+  stack: string[];
+};
+
+export const experience: Job[] = [
   {
     role: "Full Stack Developer",
     company: "Lascade LLP",
@@ -53,7 +64,24 @@ export const experience = [
       "Docker",
     ],
   },
+  {
+    role: "Freelance Web Developer",
+    company: "Self-employed, Kerala (part time)",
+    period: "2022 - Present",
+    points: [
+      "Build websites and web apps for Kerala businesses in Next.js and Astro, hosted on Cloudflare and Vercel",
+      "Own delivery end to end: domain, hosting, handover, and two weeks of free bug fixes",
+    ],
+    stack: ["Next.js", "Astro", "Cloudflare", "Vercel"],
+  },
 ];
+
+/** Same line as the resume's Education block. */
+export const education = {
+  credential: "Diploma, Computer Engineering",
+  school: "Maharaja's Technological Institute (MTI), Thrissur",
+  period: "2020 - 2023",
+};
 
 export const toolkit = [
   {

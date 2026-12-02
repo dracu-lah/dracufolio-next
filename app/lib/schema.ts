@@ -119,11 +119,17 @@ const personNode = {
     name: "Lascade LLP",
     url: "https://lascade.com",
   },
-  alumniOf: {
-    "@type": "Organization",
-    name: "Udyata Information Systems",
-    url: "https://udyata.com",
-  },
+  alumniOf: [
+    {
+      "@type": "EducationalOrganization",
+      name: "Maharaja's Technological Institute, Thrissur",
+    },
+    {
+      "@type": "Organization",
+      name: "Udyata Information Systems",
+      url: "https://udyata.com",
+    },
+  ],
   sameAs,
 };
 
