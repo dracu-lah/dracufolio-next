@@ -12,9 +12,12 @@ import { publishedPosts } from "@/data/posts";
  * blog index, its project and the other posts, and nowhere a visitor lands
  * first, so the strongest page on the site passed nothing to the writing.
  * Three, because a fourth pushes the row past one screen on a laptop.
+ * Only posts with a real screenshot or photo are picked: the rest fall back
+ * to a generated title card, which is a weaker thing to put in front of a
+ * visitor who has not read anything yet. The blog index still lists them all.
  */
 const LatestPosts = ({ count = 3 }: { count?: number }) => {
-  const posts = publishedPosts.slice(0, count);
+  const posts = publishedPosts.filter((post) => post.image).slice(0, count);
   if (!posts.length) return null;
 
   return (
@@ -52,7 +55,7 @@ const LatestPosts = ({ count = 3 }: { count?: number }) => {
                   >
                     <span className="relative block aspect-video w-full shrink-0 overflow-hidden border-b border-border">
                       <Image
-                        src={post.image ?? `/blog/card/${post.slug}`}
+                        src={post.image!}
                         alt={post.title}
                         fill
                         sizes="(min-width: 768px) 33vw, 100vw"
