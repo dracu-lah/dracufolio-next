@@ -126,7 +126,7 @@ const personNode = {
     },
     {
       "@type": "Organization",
-      name: "Udyata Information Systems",
+      name: "Udyata Information Systems Pvt. Ltd",
       url: "https://udyata.com",
     },
   ],
