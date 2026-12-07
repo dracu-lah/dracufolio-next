@@ -595,3 +595,9 @@ body b {
  * drawn as a clip-path instead, in `app/components/ui/squircle.tsx`, so it is
  * the same geometry everywhere and a border can follow the same curve.
  */
+
+/* The 404 is not a page worth supporting. Its <main> carries data-not-found,
+   and :has() lets the layout level card hide without any client state. */
+html:has([data-not-found]) [data-support-card] {
+  display: none;
+}

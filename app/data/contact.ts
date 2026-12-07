@@ -75,3 +75,12 @@ export const REGION_CODE = "IN-KL";
 export const COUNTRY = "India";
 export const COUNTRY_CODE = "IN";
 export const GEO = { latitude: 10.5276, longitude: 76.2144 };
+
+/*
+ * Ways to chip in. The UPI link is a real `upi://` link: a phone answers it by
+ * opening GPay, PhonePe, Paytm or whichever UPI app is installed. The same
+ * string is the QR in the support dialog, drawn at build time.
+ */
+export const UPI_ID = "nevilnicks4321@okaxis";
+export const UPI_LINK = `upi://pay?pa=${UPI_ID}&pn=Nevil&cu=INR&tn=${encodeURIComponent("Support")}`;
+export const BMC_URL = "https://buymeacoffee.com/nevil.dev";

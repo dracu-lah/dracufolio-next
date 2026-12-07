@@ -102,7 +102,12 @@ run the audits before every push.
 - **The primary action is docked, never floating.** WhatsApp is the solid button in the
   header from `md` up, and below `md` it is the docked bar in
   `app/components/cta/MobileActionBar.tsx`, which steps aside while the contact form is on
-  screen. No floating bubble in a corner, and never two WhatsApp CTAs on screen at once.
+  screen. No floating WhatsApp bubble in a corner, and never two WhatsApp CTAs on screen at once.
+  The one floating element is the support card (`app/components/cta/SupportCard.tsx`, asked
+  for by Nevil on 2026-12-07, modelled on the TMPlayer site's): Pay by UPI and Buy a coffee,
+  each in its own brand colours, bottom start corner, above the docked bar on a phone, hidden
+  on the 404 and while the contact form is on screen. Its x hides it for that page view only,
+  nothing stored. UPI and the coffee page come from `app/data/contact.ts`.
   The timed quote prompt is desktop only: Google's intrusive interstitial rule is about
   mobile pages that cover the content, and a phone already has the docked bar.
 - **Motion must be motivated.** Every animation has a one-line reason or it does not

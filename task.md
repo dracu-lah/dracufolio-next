@@ -2046,3 +2046,66 @@ Status: BUILT and pushed, 19 Oct 2026.
   in 1.27.0 (`CAST_SUBTITLES = false` at the tag; it is on only in the uncommitted tree).
 - Added after the plan: BlogPosting dates also go through `dateTime()`, so every page on
   the site sends date and time, not a bare date.
+
+# Support card (Buy Me a Coffee and Google Pay), 2026-12-07
+
+Reference: the TMPlayer site's floating `CoffeeCard` (`TMPlayer/site/src/components/CoffeeCard.astro`,
+`.bmc-float` in its `styles.css`, the show and hide script in its `app.js`). Same idea, drawn in
+this site's own system (Squircle border mode, DM Sans, flat, no shadow).
+
+## Decided (user, 2026-12-07)
+
+- Phone: the card sits above the docked WhatsApp bar (`MobileActionBar`), like TMPlayer above its
+  download bar. Desktop: bottom start corner.
+- Buy Me a Coffee opens `buymeacoffee.com/nevil.dev` in a new tab. No iframe, no third-party script.
+- Pay by UPI is a real `upi://` link. A phone opens GPay or any UPI app. On desktop it opens a
+  dialog with the QR (generated at build time through `app/lib/qr.ts`), the UPI ID and a copy button.
+- Same accounts as TMPlayer. UPI ID and BMC URL go in `app/data/contact.ts`, nowhere else.
+- Everywhere except the 404. The x hides it for that page view only, nothing stored.
+- Copy (draft, Nevil edits): title "Like this site?", line "Tips keep my side projects going.",
+  buttons "Pay by UPI" and "Buy a coffee".
+
+## Tasks
+
+- **T1. Data.** `contact.ts`: `UPI_ID`, `upiLink()` (payee name Nevil, INR), `BMC_URL`.
+- **T2. Brand art.** Copy `gpay-mark.png` and `bmc-cup-on-yellow.svg` from `TMPlayer/site/public/brand`
+  to `public/brand/`, at source quality. Used only to name the way to pay, never redrawn.
+- **T3. `SupportCard`** (`app/components/cta/SupportCard.tsx`, client for the delayed show and the x,
+  reason in a comment). Shows 700 ms after load (300 ms under reduced motion), fixed, so it
+  shifts nothing (CLS). Motion values, no scroll listener. Hides while the contact form is on
+  screen, like `MobileActionBar` (`usePageCtaOnScreen`). Buttons in each brand's own colours.
+- **T4. `UpiDialog`** on the existing `ui/dialog.tsx`: QR tile (dark on white), ID, copy, and on a
+  touch device an "Open a UPI app" button. Opens on every UPI click on desktop, as a link on touch.
+- **T5. Mount** in `app/layout.tsx` next to `MobileActionBar`, skipped on `not-found`.
+- **T6. Rules.** `CLAUDE.md`: replace "no floating bubble" with the card (docked WhatsApp stays the
+  primary action; this card is the one allowed floating element) and add the support card to the
+  motion list. No em dashes.
+- **T7. Check.** `pnpm build`, check-jsonld, check-seo, `check:dashes`, 390px and 1280px
+  screenshots (card, dialog, card above the bar), keyboard: Tab order, Esc closes the dialog,
+  focus returns to the button. Security pass per AGENTS.md (no new package).
+
+## Open
+
+1. UPI payee name in the link: "Nevil" (TMPlayer uses "TMPlayer").
+2. Does the card show on a page that already ends in a "Support" offer? None exist here yet.
+
+## Caveats
+
+- A floating card is against the old rule in CLAUDE.md and adds a layer over content on phones;
+  the x is the escape. Costs a small client component on every page.
+- The UPI ID is public in the page HTML (it is already public in the TMPlayer repo).
+
+## What shipped, and where it went a different way
+
+- T1 to T7 done as planned. Files: `app/components/cta/Support.tsx` (server, draws the QR),
+  `SupportCard.tsx`, `UpiDialog.tsx`, `contact.ts`, `public/brand/`, `layout.tsx`, `CLAUDE.md`.
+- On a touch device the UPI button follows the `upi://` link and also opens the dialog, as
+  TMPlayer does, so a phone with no UPI app still gets the QR and the ID. The plan said link only.
+- The 404 hides the card with a `html:has([data-not-found])` rule in `globals.css`, not client
+  state, because a setState inside an effect fails the React lint rule.
+- Open question 1: payee name in the link is "Nevil". Open question 2: no page carries its own
+  support offer, so the card shows everywhere but the 404.
+- Checked: lint, build, check-jsonld (52 routes), check-seo, check:dashes, 390px and 1280px
+  screenshots, dialog, Esc, x (nothing stored), 404. `pnpm audit --prod` clean, `next` 16.4.6 is
+  past the 16.4.5 advisories. Open Dependabot alert: minimatch, low, dev tooling.
+- Not checked: a real UPI app opening from a phone, and the card with a screen reader.

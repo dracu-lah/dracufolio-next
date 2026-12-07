@@ -3,6 +3,7 @@ import Navbar from "./components/common/Navbar/Navbar";
 import ResumeDownloadButton from "./components/common/Navbar/ResumeDownloadButton";
 import MobileActionBar from "./components/cta/MobileActionBar";
 import QuotePrompt from "./components/cta/QuotePrompt";
+import Support from "./components/cta/Support";
 import ConsoleSignature from "./components/eggs/ConsoleSignature";
 import KeyboardShortcuts from "./components/eggs/KeyboardShortcuts";
 import { Analytics } from "@vercel/analytics/next";
@@ -140,6 +141,7 @@ export default function RootLayout({
         {children}
         <MobileActionBar />
         <QuotePrompt />
+        <Support />
         <KeyboardShortcuts />
         <ConsoleSignature />
         <Analytics />

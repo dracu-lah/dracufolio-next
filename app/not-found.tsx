@@ -31,7 +31,9 @@ export const metadata: Metadata = {
  */
 const NotFound = () => (
   <>
-    <main className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-start justify-center gap-6 px-6 pt-24 pb-14">
+    <main
+      data-not-found
+      className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-start justify-center gap-6 px-6 pt-24 pb-14">
       <p aria-hidden className="text-base break-all text-muted-foreground">
         <span className="text-foreground">$</span> cat this-page
       </p>
