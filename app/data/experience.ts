@@ -27,8 +27,8 @@ export const experience: Job[] = [
     points: [
       "Cut a Next.js Worker bundle from 10.16 MB to 9.00 MB gzipped by lazy-loading analytics and chart libraries, fixing deploys that hit Cloudflare's 10 MiB limit",
       "Set up next-intl with 33 locale files, including right-to-left Arabic and Hebrew",
-      "Made 36 performance commits on a travel product: edge-cached pages, WebP thumbnails (1.9 MB to 0.8 MB) and LCP image fixes",
-      "Set up the SEO baseline and analytics tagging, and shipped 65 merged pull requests with a designer and a team lead",
+      "Improved load speed on a travel product (36 commits): edge-cached pages, WebP thumbnails (1.9 MB to 0.8 MB) and LCP image fixes",
+      "Set up the SEO baseline and analytics tagging, and shipped 65 merged pull requests in 8 months with a designer and a team lead",
     ],
     stack: [
       "Next.js",
