@@ -58,11 +58,10 @@ if (downloads < 1000) {
 
 const stars = String(repo.stargazers_count);
 const forks = String(repo.forks_count);
-// "31.4K" on the site, "31k+" and "270+" on the one page resume, where a floor
-// reads honest and stays put until the next round number.
+// "31.4K" on the site, "31k+" on the one page resume, where a floor reads honest
+// and stays put until the next round number. Stars print exact on both.
 const downloadsShort = `${(Math.floor(downloads / 100) / 10).toFixed(1)}K`;
 const downloadsFloor = `${Math.floor(downloads / 1000)}k+`;
-const starsFloor = `${Math.floor(repo.stargazers_count / 10) * 10}+`;
 const today = new Date().toISOString().slice(0, 10);
 
 const experience = read("app/data/experience.ts");
@@ -138,12 +137,8 @@ const edits = [
   ]),
   swap("scripts/resume.html", [
     [
-      /<b>\d+\+ GitHub stars<\/b> and <b>\d+k\+ downloads<\/b>/,
-      `<b>${starsFloor} GitHub stars</b> and <b>${downloadsFloor} downloads</b>`,
-    ],
-    [
-      /<b>\d+\+ stars, \d+k\+ downloads<\/b>/,
-      `<b>${starsFloor} stars, ${downloadsFloor} downloads</b>`,
+      /<b>\d+\+? GitHub stars<\/b> and <b>\d+k\+ downloads<\/b>/,
+      `<b>${stars} GitHub stars</b> and <b>${downloadsFloor} downloads</b>`,
     ],
   ]),
   // The pages that print the numbers get an honest lastModified.

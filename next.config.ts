@@ -83,6 +83,12 @@ const nextConfig: NextConfig = {
         destination: RESUME,
         statusCode: 301,
       },
+      // The resume name now carries the years of experience.
+      {
+        source: "/appwrite/resume/Nevil-Krishna-Full-Stack-Developer-Resume.pdf",
+        destination: RESUME,
+        statusCode: 308,
+      },
       // The resume was renamed when it stopped being a frontend-only one.
       {
         source: "/appwrite/resume/Nevil-3-Years-Frontend-Resume.pdf",

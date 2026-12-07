@@ -55,7 +55,7 @@ jobs:
           CHROMIUM_BIN="$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"
           export CHROMIUM_BIN
           node scripts/build-resume.mjs
-          pdftotext public/appwrite/resume/Nevil-Krishna-Full-Stack-Developer-Resume.pdf - | grep -E "GitHub stars and"
+          pdftotext public/appwrite/resume/Nevil-Krishna-Full-Stack-Developer-3-Years-Resume.pdf - | grep -E "GitHub stars and"
 
       - name: House rule, no em dashes
         if: steps.sync.outputs.changed == 'true'
