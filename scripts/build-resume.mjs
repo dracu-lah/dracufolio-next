@@ -18,7 +18,8 @@ const OUTPUT = resolve(
 // Chromium, per the house rule. Chrome is not used for rendering here.
 const CANDIDATES = ["chromium-browser", "chromium", "chromium-freeworld"];
 
-const binary = CANDIDATES.find((name) => {
+// CI has no distro Chromium on the PATH, so the workflow points at the one it installs.
+const binary = process.env.CHROMIUM_BIN || CANDIDATES.find((name) => {
   try {
     execFileSync("which", [name], { stdio: "ignore" });
     return true;

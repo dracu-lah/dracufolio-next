@@ -1,0 +1,76 @@
+# Keeps TMPlayer's download, star and fork counts current without a person
+# running `pnpm sync:tmplayer`. It reads the same two sources tmplayer.org does,
+# and commits only when a printed number moved, so most weeks it does nothing.
+# A commit to master is what makes Vercel deploy it.
+#
+# Run it by hand from the Actions tab with "Run workflow". If the downloads
+# counter ever drops, the job fails on purpose: look at the mirror, then run
+# `node scripts/sync-tmplayer-proof.mjs --force` locally.
+name: TMPlayer numbers
+
+on:
+  schedule:
+    # Mondays at 04:30 UTC (10:00 in India).
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Two runs at once (a manual run during the cron) would race on the push.
+concurrency:
+  group: tmplayer-numbers
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The token is not left in .git/config: the Playwright install below runs
+      # third-party code, and only the push step needs to write.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the counters and rewrite the files
+        id: sync
+        run: node scripts/sync-tmplayer-proof.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The PDF is only rebuilt when the resume source changed, which is when a
+      # floor like "31k+" or "270+" moved. The runner has no Chromium on the
+      # PATH, so Playwright's copy is installed and handed to the build script.
+      # Carlito and Liberation are the fonts the resume layout was tuned on.
+      - name: Rebuild the resume PDF
+        if: steps.sync.outputs.resume == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-crosextra-carlito fonts-liberation poppler-utils
+          npx --yes playwright@1.52.0 install --with-deps chromium
+          CHROMIUM_BIN="$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"
+          export CHROMIUM_BIN
+          node scripts/build-resume.mjs
+          pdftotext public/appwrite/resume/Nevil-Krishna-Full-Stack-Developer-Resume.pdf - | grep -E "GitHub stars and"
+
+      - name: House rule, no em dashes
+        if: steps.sync.outputs.changed == 'true'
+        run: node scripts/check-dashes.mjs
+
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data scripts/resume.html public/appwrite/resume
+          git commit -m "Update TMPlayer numbers from the live counters"
+          # master may have moved while this ran.
+          git pull --rebase origin master
+          git push origin HEAD:master
