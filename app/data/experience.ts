@@ -25,10 +25,10 @@ export const experience: Job[] = [
     site: "https://lascade.com",
     period: "Nov 2025 - Present",
     points: [
-      "Full stack developer on a Next.js and TypeScript web app deployed on Cloudflare Workers",
-      "Own front end features from UI to API integration, including performance work",
-      "Added multilingual support with next-intl, and set up the SEO baseline and analytics tagging",
-      "Work with a designer and a team lead, with reviewed pull requests, and fix production issues",
+      "Cut a Next.js Worker bundle from 10.16 MB to 9.00 MB gzipped by lazy-loading analytics and chart libraries, fixing deploys that hit Cloudflare's 10 MiB limit",
+      "Set up next-intl with 33 locale files, including right-to-left Arabic and Hebrew",
+      "Made 36 performance commits on a travel product: edge-cached pages, WebP thumbnails (1.9 MB to 0.8 MB) and LCP image fixes",
+      "Set up the SEO baseline and analytics tagging, and shipped 65 merged pull requests with a designer and a team lead",
     ],
     stack: [
       "Next.js",
