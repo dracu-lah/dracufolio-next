@@ -6,11 +6,11 @@
  */
 
 export const CONTENT_DATES = {
-  home: "2026-12-02",
-  hire: "2026-11-20",
+  home: "2026-12-07",
+  hire: "2026-12-07",
   locations: "2026-11-20",
   projects: "2026-12-02",
-  about: "2026-11-20",
+  about: "2026-12-07",
   openSource: "2026-12-02",
   blog: "2026-12-02",
 } as const;

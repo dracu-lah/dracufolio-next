@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "resume": "node scripts/build-resume.mjs",
+    "sync:tmplayer": "node scripts/sync-tmplayer-proof.mjs",
     "check:dashes": "node scripts/check-dashes.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "reviews:import": "node scripts/import-google-reviews.mjs",

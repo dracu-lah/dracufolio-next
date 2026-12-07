@@ -141,23 +141,23 @@ export const leadership = [
 ];
 
 /**
- * TMPlayer's public numbers, as of 20 Nov 2026. Stars, forks and releases come
+ * TMPlayer's public numbers, as of 7 Dec 2026. Stars, forks and releases come
  * from the GitHub repo, downloads from the counter on tmplayer.org. They are
  * strings so a sentence can print them as written, and they are the only copy:
  * the home page, the hiring section, the FAQ and llms.txt all read from here.
  * Update them together when the numbers are re-checked.
  */
 export const tmplayerProof = {
-  stars: "241",
-  downloads: "24.4K",
-  forks: "33",
+  stars: "275",
+  downloads: "31.4K",
+  forks: "42",
   languages: "22",
   releases: "18",
   /** How many of those releases are stable, not pre-releases. */
   stableReleases: "15",
   /** The 18 releases landed in about this many weeks. */
   releaseWeeks: "12",
-  checked: "2026-11-20",
+  checked: "2026-12-07",
 };
 
 /** The year the freelance work started. The resume, FAQ, hire page and llms.txt read this. */
