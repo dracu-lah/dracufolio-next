@@ -4,52 +4,60 @@
 <meta charset="utf-8">
 <title>Nevil Krishna K - Full Stack Developer Resume</title>
 <style>
-  /* Geometry copied from the Google Docs original: 11pt Calibri, 13.4pt leading.
-     Carlito stands in for Calibri and is metric compatible. */
-  /* Exact A4 in mm, so viewers do not scale to fit and add a margin of their own.
-     0.5in on all four sides: inside every desktop printer's unprintable edge. */
-  @page { size: 210mm 297mm; margin: 0.5in; }
+  /* Layout read from the Google Docs original (Nevil-2.5-Years-Frontend-Resume.pdf):
+     11pt Calibri on 13.4pt leading, a three column header, small caps section titles over a
+     heavy rule, bold three column job rows, large round bullets and a Tech Stack line under
+     each job and project. Carlito stands in for Calibri and is metric compatible. */
+  /* Exact A4 in mm, so viewers do not scale to fit. The original ran 0.27in side margins,
+     which sits on a desktop printer's unprintable edge, so the sides are 0.3in. */
+  @page { size: 210mm 297mm; margin: 0.45in 0.3in 0.4in; }
   * { box-sizing: border-box; }
-  body { font-family: Calibri, Carlito, sans-serif; font-size: 10.5pt; color: #000; margin: 0; line-height: 13.4pt; }
+  body { font-family: Calibri, Carlito, sans-serif; font-size: 10.5pt; color: #000; margin: 0; line-height: 13pt; }
   a { color: inherit; text-decoration: none; }
-  .proj > a { color: #1155cc; }
-  ul { list-style: none; }
-  li::before { content: "\2022"; display: inline-block; width: 10pt; margin-left: -10pt; }
-  li, p, .skills span { text-wrap: pretty; }
-  .role { text-align: center; font-weight: bold; margin-top: 1pt; }
-  .langs { margin-top: 3pt; }
-  .links { text-align: center; font-size: 10pt; line-height: 12.2pt; margin-top: 2pt; }
-  .name { text-align: center; font-family: "Times New Roman", Liberation Serif, serif; font-size: 20pt; line-height: 22pt;
-          font-variant: small-caps; letter-spacing: .3pt; }
-  h2 { font-family: "Times New Roman", Liberation Serif, serif; text-transform: uppercase; font-size: 10.5pt; font-weight: bold;
-       line-height: 11pt; letter-spacing: .9pt; margin: 16pt 0 0; padding-bottom: 3pt; border-bottom: 1pt solid #000; }
-  h2 + p, h2 + .skills, h2 + ul, h2 + .job { margin-top: 7pt; }
+  .proj > a, .head a { color: #1155cc; text-decoration: underline; }
   p { margin: 0; }
-  ul { margin: 4pt 0 0; padding-left: 15pt; }
-  li { margin: 0 0 2pt; }
-  .skills { margin-top: 8pt; display: grid; grid-template-columns: 100pt 1fr; row-gap: 2pt; }
-  .job { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 8pt; margin-top: 8pt; }
-  .job > :first-child { font-weight: bold; }
+  li, p, .skills span { text-wrap: pretty; }
+
+  .head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 10pt; font-size: 10pt; line-height: 12.2pt; }
+  .head .left { grid-column: 1; grid-row: 1; text-align: left; }
+  .head .name { grid-column: 2; grid-row: 1; }
+  .head .right { grid-column: 3; grid-row: 1; text-align: right; }
+  .name { font-family: "Times New Roman", Liberation Serif, serif; font-size: 18pt; line-height: 22pt; font-weight: bold;
+          font-variant: small-caps; text-align: center; }
+  .role { text-align: center; font-weight: bold; font-size: 10pt; margin-top: 3pt; }
+
+  h2 { font-family: "Times New Roman", Liberation Serif, serif; font-variant: small-caps; font-size: 11pt; font-weight: bold;
+       line-height: 12pt; margin: 12pt -6pt 0; padding: 0 6pt 3pt; border-bottom: 1.5pt solid #000; }
+  h2 + p, h2 + .job { margin-top: 7pt; }
+  .skills { margin-top: 12pt; display: grid; grid-template-columns: 128pt 1fr; row-gap: 0; }
+  .skills b { font-weight: bold; }
+
+  .job { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 8pt; margin-top: 7pt; font-weight: bold; }
   .job .co { text-align: center; }
   .job > :last-child { text-align: right; }
-  .stack { margin-top: 3pt; color: #333; }
-  .edu { margin-top: 7pt; grid-template-columns: 1fr auto; }
-  .edu > :first-child { font-weight: normal; }
+  h2 + .job { margin-top: 8pt; }
+  ul { list-style: none; margin: 5pt 0 0; padding-left: 21pt; }
+  li { margin: 0 0 1pt; }
+  li::before { content: "\25CF"; display: inline-block; box-sizing: border-box; width: 21pt; margin-left: -21pt; padding-left: 3pt; font-size: 9pt; }
+  .stack { margin-top: 4pt; }
   .proj { margin-bottom: 3pt; }
+  .proj .stack { margin-top: 1pt; }
   .proj:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
 
-<div class="name">Nevil Krishna K</div>
+<div class="head">
+  <div class="name">Nevil Krishna K</div>
+  <div class="left">Thrissur, Kerala, India<br><a href="https://www.linkedin.com/in/nevilkrishnak/">linkedin.com/in/nevilkrishnak</a><br><a href="https://github.com/dracu-lah">github.com/dracu-lah</a> | <a href="https://nevil.dev">nevil.dev</a></div>
+  <div class="right"><a href="https://wa.me/919207932070">+91 9207932070</a><br><a href="mailto:nevilkrishna@gmail.com">nevilkrishna@gmail.com</a><br>Open to remote</div>
+</div>
 <div class="role">Full Stack Developer | React, Next.js, TypeScript, Node.js</div>
-<div class="links">Thrissur, Kerala, India | Open to remote | <a href="https://wa.me/919207932070">+91 9207932070</a> | <a href="mailto:nevilkrishna@gmail.com">nevilkrishna@gmail.com</a><br><a href="https://www.linkedin.com/in/nevilkrishnak/">linkedin.com/in/nevilkrishnak</a> | <a href="https://github.com/dracu-lah">github.com/dracu-lah</a> | <a href="https://nevil.dev">nevil.dev</a></div>
 
 <h2>Summary</h2>
 <p>Full stack developer with <b>3+ years</b> full time (4+ with freelance) in React, Next.js, TypeScript and Node.js.
 Maintains <a href="https://tmplayer.org">TMPlayer</a>, an open source video player with <b>275 GitHub stars</b> and <b>31k+ downloads</b> (GitHub and Workers).</p>
 
-<h2>Skills</h2>
 <div class="skills">
   <b>Programming:</b><span>TypeScript, JavaScript, Python, Kotlin, SQL</span>
   <b>Frontend:</b><span>React, Next.js (App Router), Astro, Tailwind CSS, shadcn/ui, React Native, TanStack Query, Zustand, Redux</span>
@@ -59,7 +67,7 @@ Maintains <a href="https://tmplayer.org">TMPlayer</a>, an open source video play
   <b>Familiar with:</b><span>PostgreSQL, MongoDB, MySQL, Redis, NestJS</span>
 </div>
 
-<h2>Work Experience</h2>
+<h2>Employment</h2>
 
 <div class="job"><span>Full Stack Developer</span><span class="co">Lascade LLP</span><span>Nov 2025 - Present</span></div>
 <ul>
@@ -67,6 +75,7 @@ Maintains <a href="https://tmplayer.org">TMPlayer</a>, an open source video play
   <li>Set up next-intl with <b>33 locale files</b>, including right-to-left Arabic and Hebrew.</li>
   <li>Improved load speed on a travel product: edge-cached pages, WebP thumbnails (1.9 MB to 0.8 MB), LCP fixes. Set up sitemaps, canonical tags, JSON-LD and analytics event tagging.</li>
 </ul>
+<div class="stack"><b>Tech Stack:</b> Next.js, TypeScript, Tailwind CSS, Zustand, TanStack Query, Cloudflare Workers, next-intl</div>
 
 <div class="job"><span>Frontend Developer</span><span class="co">Udyata Information Systems Pvt. Ltd</span><span>Jun 2023 - Aug 2025</span></div>
 <ul>
@@ -75,19 +84,24 @@ Maintains <a href="https://tmplayer.org">TMPlayer</a>, an open source video play
   <li>Set up GitHub Actions CI/CD, which cut deploy errors by <b>15%</b>.</li>
   <li>Shipped B2B and healthcare apps (React, React Native) and self-hosted OpenStreetMap.</li>
 </ul>
+<div class="stack"><b>Tech Stack:</b> React, React Native, Flutter, Next.js, Tailwind CSS, Redux, Zustand, GitHub Actions, Docker</div>
 
 <div class="job"><span>Freelance Web Developer</span><span class="co">Self-employed, Kerala (part time)</span><span>2022 - Present</span></div>
 <ul>
-  <li>Build websites and web apps for Kerala businesses in Next.js and Astro on Cloudflare and Vercel. Own delivery from domain and hosting to handover.</li>
+  <li>Build websites and web apps for Kerala businesses on Cloudflare and Vercel, owning delivery from domain to handover.</li>
 </ul>
+<div class="stack"><b>Tech Stack:</b> Next.js, Astro, Cloudflare, Vercel</div>
 
 <h2>Projects</h2>
-<ul>
-  <li class="proj"><a href="https://tmplayer.org"><b>TMPlayer</b></a> (2026, <a href="https://tmplayer.org">tmplayer.org</a>): plays videos from your own Telegram chats while they download, on Android TV, phones and desktop. Wrote the Cloudflare Worker (TypeScript) that serves installers from the edge cache and counts the downloads GitHub cannot see. Kotlin Multiplatform, Compose, Media3, TDLib.</li>
-  <li class="proj"><a href="https://langsync.pages.dev"><b>LangSync</b></a> (2026): Python CLI that re-translates only changed locale strings and batches <b>100 keys per request</b>, so 1,000 strings take 10 API calls, not 1,000. Protects placeholders and ICU plurals and re-checks every message before writing.</li>
-  <li class="proj"><a href="https://emailxsender.vercel.app/"><b>Email Sender</b></a> (2025): sends personalised email from your own Gmail over SMTP, one delivery per recipient, with no email service in between. Credentials stay in the browser. Next.js, shadcn/ui.</li>
-  <li class="proj"><a href="https://taptl.pages.dev"><b>TapTL</b></a> (2026): offline live translator for Android games (Kotlin): on-device ML Kit reads the screen and redraws only the parts that changed, with an overlay that lets taps through.</li>
-  <li class="proj"><a href="https://resumebuilder.js.org/"><b>Resume Builder</b></a> (2025): free developer resume builder with live editing and PDF import, on js.org. React, TypeScript.</li>
+<ul style="margin-top:8pt">
+  <li class="proj"><a href="https://tmplayer.org"><b>TMPlayer</b></a> <b>(2026, <a href="https://tmplayer.org">tmplayer.org</a>):</b> plays videos from your own Telegram chats while they download, on Android TV, phones and desktop. Wrote the Cloudflare Worker that serves installers from the edge cache and counts downloads GitHub cannot see.
+    <div class="stack"><b>Tech Stack:</b> Kotlin Multiplatform, Compose, Media3, TDLib, Cloudflare Workers</div></li>
+  <li class="proj"><a href="https://langsync.pages.dev"><b>LangSync</b></a> <b>(2026):</b> Python CLI that re-translates only changed locale strings and batches <b>100 keys per request</b>, so 1,000 strings take 10 API calls, not 1,000. Protects placeholders and ICU plurals and re-checks every message before writing.
+    <div class="stack"><b>Tech Stack:</b> Python, CLI, ICU MessageFormat</div></li>
+  <li class="proj"><a href="https://emailxsender.vercel.app/"><b>Email Sender</b></a> <b>(2025):</b> sends personalised email from your own Gmail over SMTP, one delivery per recipient, with no email service in between. Credentials stay in the browser.
+    <div class="stack"><b>Tech Stack:</b> Next.js, shadcn/ui, Gmail SMTP</div></li>
+  <li class="proj"><a href="https://taptl.pages.dev"><b>TapTL</b></a> <b>(2026):</b> offline live translator for Android games: on-device ML Kit reads the screen and redraws only the parts that changed.
+    <div class="stack"><b>Tech Stack:</b> Kotlin, Jetpack Compose, ML Kit, MediaProjection</div></li>
 </ul>
 
 <h2>Languages</h2>
