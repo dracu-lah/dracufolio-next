@@ -27,7 +27,7 @@ export const experience: Job[] = [
     points: [
       "Cut a Next.js Worker bundle from 10.16 MB to 9.00 MB gzipped by lazy-loading analytics and chart libraries, fixing deploys that hit Cloudflare's Worker size limit",
       "Set up next-intl with 33 locale files, including right-to-left Arabic and Hebrew",
-      "Improved load speed on a travel product: edge-cached pages, WebP thumbnails (1.9 MB to 0.8 MB) and LCP image fixes",
+      "Improved load speed on a travel product: edge-cached pages, WebP thumbnails and LCP image fixes",
       "Set up sitemaps, canonical tags, JSON-LD and analytics event tagging, working with a designer and a team lead",
     ],
     stack: [
@@ -47,7 +47,7 @@ export const experience: Job[] = [
     site: "https://udyata.com",
     period: "Jun 2023 - Aug 2025",
     points: [
-      "Built a shared library of 20+ React components used across the team's apps, which cut repeated UI work",
+      "Built a shared library of 20+ React components used across the team's apps",
       "Cut first load with code splitting and lazy loading, and cut network calls by 20 percent",
       "Set up GitHub Actions CI/CD, which cut deploy errors by 15 percent",
       "Shipped B2B and healthcare apps in React and React Native, plus an admin panel and a self hosted OpenStreetMap stack (Nominatim, OSRM)",
