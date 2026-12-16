@@ -74,7 +74,7 @@ The remote that has none of those keys is the one that taught me the rule I now 
 
 Back means "leave" in one place, "go up a level" in another, and "close the panel" in a third. When two screens claim the same key, the bug shows up as a key that does two things. So the repo has a table in `docs/agents/tv-keys.md`, with one row per key (Menu, Info, Long OK, Back, Search, CC and Audio, Page and Channel, Play and Stop, Left and Right held) and one column per context: the top bar, a tile, a long list, the Settings pane, the player with its row down, the player with its row up, and the player's panels. The last column is the fallback for a remote that lacks the key.
 
-A table in a markdown file goes stale, so a test reads the source. `TvKeyOwnershipTest` runs under Robolectric with a television configuration and has three kinds of check. A tile is composed and driven with real key events. The player cannot be started under Robolectric, because the activity is about ten thousand lines, so its cells read its source text instead. And a scan walks every `.kt` file under `app/src/main` and `ui/src/shared` and lists which files mention each key:
+A table in a markdown file goes stale, so a test reads the source. `TvKeyOwnershipTest` runs under Robolectric with a television configuration and has three kinds of check. A tile is composed and driven with real key events. The player cannot be started under Robolectric, because the activity is more than ten thousand lines, so its cells read its source text instead. And a scan walks every `.kt` file under `app/src/main` and `ui/src/shared` and lists which files mention each key:
 
 ```kotlin
 private fun claimants(pattern: String): List<String> {
