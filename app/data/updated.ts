@@ -9,10 +9,10 @@ export const CONTENT_DATES = {
   home: "2026-12-07",
   hire: "2026-12-07",
   locations: "2026-11-20",
-  projects: "2026-12-02",
+  projects: "2026-12-16",
   about: "2026-12-07",
-  openSource: "2026-12-02",
-  blog: "2026-12-02",
+  openSource: "2026-12-16",
+  blog: "2026-12-16",
 } as const;
 
 export const asDate = (iso: string) => new Date(`${iso}T00:00:00Z`);

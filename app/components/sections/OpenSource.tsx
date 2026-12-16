@@ -26,6 +26,15 @@ const items: Item[] = [
     meta: "Kotlin · Jetpack Compose · TDLib · Media3 · GPL-3.0",
   },
   {
+    name: "Sukkiri Launcher",
+    logo: "/logos/sukkiri-launcher.png",
+    href: "/projects/sukkiri-launcher",
+    internal: true,
+    description:
+      "Minimal Android launcher in plain Java, about 88 KB, with no ads, no analytics and no internet permission.",
+    meta: "Java · Android · GPL-3.0",
+  },
+  {
     name: "TapTL",
     logo: "/logos/taptl.png",
     href: "/projects/taptl",

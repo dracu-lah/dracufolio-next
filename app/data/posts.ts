@@ -34,6 +34,18 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sukkiri-launcher-low-ram-android-launcher",
+    title: "Sukkiri Launcher: a minimal Android launcher in 88 KB, and how its RAM compares",
+    seoTitle: "Sukkiri Launcher: a low RAM Android launcher in 88 KB",
+    description:
+      "A plain Java Android launcher with no ads, analytics or internet permission, and its settled RAM next to KISS, Olauncher, Unlauncher, uLauncher and Kvaesitso.",
+    date: "2026-12-16",
+    tags: ["Android", "Java", "Open Source", "Performance"],
+    readingMinutes: 4,
+    image: "/appwrite/projects/sukkiri-launcher-og.png",
+    project: "sukkiri-launcher",
+  },
+  {
     slug: "android-tv-remote-keys-compose",
     title: "Android TV remote keys in Compose: long press, stray releases and key ownership",
     seoTitle: "Android TV D-pad keys in Compose: long press and focus",

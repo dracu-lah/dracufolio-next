@@ -1,0 +1,66 @@
+import { PostHeader, PostFooter } from "@/components/blog/PostChrome";
+import { postMetadata } from "@/lib/blog";
+
+export const slug = "sukkiri-launcher-low-ram-android-launcher";
+export const metadata = postMetadata(slug);
+
+<PostHeader slug={slug} />
+
+Sukkiri Launcher is a minimal Android launcher that tries to use as little memory as it can. The home screen is plain black with the clock, the date, how far through the year and the day you are, and the battery. Under it is an app list with search and an A to Z index. There are no ads, no analytics and no internet permission, so it could not send anything off the phone even if it wanted to. The APK is about 88 KB, it runs on Android 5.0 and up, and it is GPL-3.0.
+
+It is mine, and it is not affiliated with any other launcher. The site is [sukkirilauncher.com](https://sukkirilauncher.com), the code is on [GitHub](https://github.com/dracu-lah/sukkirilauncher), and the APK is on the [latest release](https://github.com/dracu-lah/sukkirilauncher/releases/latest). A Play Store listing is coming soon.
+
+<Figure
+  images={[
+    {
+      src: "/appwrite/projects/sukkiri-launcher-home.png",
+      alt: "Sukkiri's home screen on a phone: a black screen with the time, the date, a Year so far bar, a Day so far bar and the battery level",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/appwrite/projects/sukkiri-launcher-apps.png",
+      alt: "Sukkiri's app list on a phone, with search and an A to Z index",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/appwrite/projects/sukkiri-launcher-themes.png",
+      alt: "The Theme screen with four previews: black, light, dark blue and dark green",
+      width: 1080,
+      height: 1920,
+    },
+  ]}
+  caption="Home, the app list and the theme picker."
+/>
+
+## Why it is small
+
+A launcher is the one app that is always running, so every megabyte it holds is a megabyte the phone cannot use for anything else. A launcher built on a UI toolkit and a stack of libraries pays for all of it in memory, so I wanted to see how far I could go without them.
+
+Sukkiri is plain Java on the framework's own `View` classes. There is no Gradle, no Compose, no third-party library and no AndroidX. The app draws with software rendering. The build is a short script that compiles, packages and signs. That is the whole reason the APK is about 88 KB, and I think it is the reason the memory is low too, though I have only measured the memory.
+
+It does less than some launchers on purpose. What it has is short: hidden apps behind biometrics, renamed apps, a chosen set of home apps, light, dark or system theme with accent colours, icon pack support, double tap to lock the screen and swipe down for notifications.
+
+## How much RAM
+
+I measured the settled memory of six launchers on one phone. Each one was cold started five times, and after each start I took the second `dumpsys meminfo` sample, once the launcher had stopped growing. The number is the median of the runs, in PSS megabytes.
+
+| Launcher | Settled PSS (MB) |
+| --- | --- |
+| Sukkiri | 18.6 |
+| KISS | 26.8 |
+| Olauncher | 27.9 |
+| Unlauncher | 25.3 |
+| uLauncher | 41.2 |
+| Kvaesitso | 76.1 |
+
+Take it for what it is. It is one phone and one Android version, the launchers were set up the way they come, and PSS is an estimate that shares library memory between processes. A different phone would move every number. The gap to the other minimal launchers is a few megabytes, which is real but not dramatic. The gap to the heavier ones is larger. The method is above, so you can repeat it on your own phone.
+
+## What it does not do
+
+It has no internet permission, so there is no update check, no sync and no crash report. It only reads what the phone already gives a launcher: the installed apps, the time and the battery. Updates come from the release page, and the Play Store once it is live.
+
+Try it from the [latest release](https://github.com/dracu-lah/sukkirilauncher/releases/latest), or read the code first. The [project page](/projects/sukkiri-launcher) has the rest of the details.
+
+<PostFooter slug={slug} />
