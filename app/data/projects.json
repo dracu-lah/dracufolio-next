@@ -129,6 +129,68 @@
     }
   },
   {
+    "id": "5c2e9a17d03b84f6a1e7",
+    "slug": "sukkiri-launcher",
+    "title": "Sukkiri Launcher",
+    "description": "Minimal, lightweight Android launcher with low RAM use. No ads, no analytics, no internet permission.",
+    "tagline": "A plain black home screen and an app list, in about 88 KB, with no internet permission.",
+    "longDescription": [
+      "Sukkiri Launcher is a minimal Android launcher. The home screen is black with the clock, the date, how far through the year and the day you are, the battery and a phone shortcut. Under it is an app list with search and an A to Z index. It has no ads, no analytics and no internet permission.",
+      "It is written in plain Java on the framework's own views, with no Gradle, no AndroidX and no third-party library, and it draws with software rendering. The APK is about 88 KB and it runs on Android 5.0 and up. In a settled memory comparison on one phone (median of five cold starts, second dumpsys meminfo sample) it held 18.6 MB of PSS, against 25.3 to 76.1 MB for KISS, Olauncher, Unlauncher, uLauncher and Kvaesitso.",
+      "It is GPL-3.0 and independent of any other launcher. The site is sukkirilauncher.com, the APK is on the GitHub releases page, and a Play Store listing is coming soon."
+    ],
+    "features": [
+      "Plain black home with clock, date, year and day progress, battery and a phone shortcut",
+      "All-apps list with search and an A to Z index",
+      "Hidden apps behind biometrics, renamed apps and chosen home apps",
+      "Light, dark or system theme with accent colours, and icon pack support",
+      "Double tap to lock the screen and swipe down for notifications",
+      "No ads, no analytics and no internet permission"
+    ],
+    "skills": [
+      "Java",
+      "Android",
+      "No dependencies",
+      "Software rendering",
+      "GPL-3.0"
+    ],
+    "images": [
+      "/appwrite/projects/sukkiri-launcher-og.png"
+    ],
+    "liveUrl": "https://sukkirilauncher.com",
+    "githubUrl": "https://github.com/dracu-lah/sukkirilauncher",
+    "year": "2026",
+    "published": true,
+    "order": 1,
+    "logo": "/logos/sukkiri-launcher.png",
+    "gallery": [
+      {
+        "src": "/appwrite/projects/sukkiri-launcher-og.png",
+        "alt": "Sukkiri Launcher: minimal launcher, the social card from sukkirilauncher.com",
+        "width": 1200,
+        "height": 630
+      },
+      {
+        "src": "/appwrite/projects/sukkiri-launcher-home.png",
+        "alt": "The home screen: black, with the time, the date, Year so far and Day so far bars, and the battery",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "src": "/appwrite/projects/sukkiri-launcher-apps.png",
+        "alt": "The app list with search and an A to Z index",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "src": "/appwrite/projects/sukkiri-launcher-themes.png",
+        "alt": "The Theme screen with black, light, dark blue and dark green previews",
+        "width": 1080,
+        "height": 1920
+      }
+    ]
+  },
+  {
     "id": "ceaf3590c0e01df75db6",
     "slug": "tmplayer-music",
     "title": "TMPlayer Music",
@@ -170,7 +232,7 @@
     "githubUrl": "https://github.com/dracu-lah/tmplayer-music",
     "year": "2026",
     "published": true,
-    "order": 2,
+    "order": 3,
     "logo": "/logos/tmplayer-music.png",
     "gallery": [
       {
@@ -259,7 +321,7 @@
     "githubUrl": "https://github.com/dracu-lah/taptl",
     "year": "2026",
     "published": true,
-    "order": 3,
+    "order": 4,
     "logo": "/logos/taptl.png",
     "gallery": [
       {
@@ -359,7 +421,7 @@
     "githubUrl": "https://github.com/dracu-lah/langsync-cli",
     "year": "2026",
     "published": true,
-    "order": 4,
+    "order": 5,
     "app": {
       "category": "DeveloperApplication",
       "operatingSystem": "Linux, macOS, Windows",
@@ -400,7 +462,7 @@
     "githubUrl": "https://github.com/dracu-lah/animated-login-page",
     "year": "2026",
     "published": true,
-    "order": 5
+    "order": 6
   },
   {
     "id": "68569f390004aa238746",
@@ -433,7 +495,7 @@
     "githubUrl": "https://github.com/dracu-lah/resumebuilder",
     "year": "2025",
     "published": true,
-    "order": 1,
+    "order": 2,
     "logo": "/logos/resume-builder.png"
   },
   {
@@ -466,7 +528,7 @@
     "githubUrl": "https://github.com/dracu-lah/emailsender-next",
     "year": "2025",
     "published": true,
-    "order": 6
+    "order": 7
   },
   {
     "id": "68ea0e15001093ee0469",
@@ -498,7 +560,7 @@
     "githubUrl": "https://github.com/dracu-lah/image-cropper-react/",
     "year": "2025",
     "published": true,
-    "order": 7
+    "order": 8
   },
   {
     "id": "68dd5cae003b83512ee8",
@@ -529,7 +591,7 @@
     "githubUrl": null,
     "year": "2025",
     "published": true,
-    "order": 8,
+    "order": 9,
     "concept": true
   },
   {
@@ -559,7 +621,7 @@
     "githubUrl": null,
     "year": null,
     "published": true,
-    "order": 9,
+    "order": 10,
     "concept": true
   },
   {
@@ -591,7 +653,7 @@
     "githubUrl": "https://github.com/dracu-lah/donut-react",
     "year": "2025",
     "published": true,
-    "order": 10,
+    "order": 11,
     "logo": "/logos/donut-website.png"
   },
   {
@@ -623,7 +685,7 @@
     "githubUrl": "https://github.com/dracu-lah/trello-appwrite-next",
     "year": "2023",
     "published": false,
-    "order": 11,
+    "order": 12,
     "era": "early"
   },
   {
@@ -655,7 +717,7 @@
     "githubUrl": "https://github.com/dracu-lah/notes-react",
     "year": "2024",
     "published": false,
-    "order": 12,
+    "order": 13,
     "logo": "/logos/notes-app.png",
     "era": "early"
   },
@@ -687,7 +749,7 @@
     "githubUrl": "https://github.com/dracu-lah/drum-kit",
     "year": "2022",
     "published": false,
-    "order": 14,
+    "order": 15,
     "logo": "/logos/drum-kit.png",
     "era": "early"
   },
@@ -719,7 +781,7 @@
     "githubUrl": "https://github.com/dracu-lah/Simon-Game",
     "year": "2022",
     "published": false,
-    "order": 15,
+    "order": 16,
     "era": "early"
   },
   {
@@ -750,7 +812,7 @@
     "githubUrl": "https://github.com/dracu-lah/result-management-next",
     "year": "2023",
     "published": false,
-    "order": 13,
+    "order": 14,
     "era": "early"
   },
   {
@@ -781,7 +843,7 @@
     "githubUrl": "https://github.com/dracu-lah/netflixclone-next",
     "year": "2023",
     "published": false,
-    "order": 16,
+    "order": 17,
     "era": "early"
   },
   {
@@ -811,7 +873,7 @@
     "githubUrl": "https://github.com/dracu-lah/covid19-status-tracker",
     "year": "2022",
     "published": false,
-    "order": 17,
+    "order": 18,
     "era": "early"
   }
 ]
