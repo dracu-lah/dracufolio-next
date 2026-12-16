@@ -1,0 +1,104 @@
+import { PostHeader, PostFooter } from "@/components/blog/PostChrome";
+import { postMetadata } from "@/lib/blog";
+
+export const slug = "android-tv-remote-keys-compose";
+export const metadata = postMetadata(slug);
+
+<PostHeader slug={slug} />
+
+On a phone, a long press is a gesture. On an Android TV remote it is a key that repeats, and in Compose the obvious tools for it do not behave the way the docs suggest. This post is about three things I had to build for the D-pad in [TMPlayer](https://tmplayer.org/android-tv/): a long press that works from key events, a release that must not land in the window the long press opened, and a test that fails when a second file starts claiming a remote key.
+
+It is all from my own app, which is GPL-3.0 ([source on GitHub](https://github.com/dracu-lah/TMPlayer)). It plays the videos already in your own Telegram chats and hosts or finds no media of its own ([lawful use](https://tmplayer.org/legal/)).
+
+<Figure
+  src="/appwrite/projects/tmplayer-tour-player-tv.webp"
+  alt="A tour page on TV: the player with circles around the subtitle, audio and speed buttons, the timebar and the Episodes button"
+  width={1280}
+  height={720}
+  caption="TMPlayer's player on a TV. Everything on it is reached with the arrows and OK, and a few things also have a key of their own."
+/>
+
+## A long press from key events
+
+The tile you press OK on is one modifier, `holdable`, which every grid, chat row and picker tile wears. On a phone it hands off to `combinedClickable`. On a TV it does not use it, and the class comment says why: `combinedClickable`'s long press does not fire for a D-pad hold on the target device, and it swallows the ordinary click as well.
+
+What does arrive is auto-repeat. A held key sends `KeyDown` again with `repeatCount` above zero, and the first repeat comes at the system's own long-press interval, so no timer of mine is needed. The handler is small:
+
+```kotlin
+KeyEventType.KeyDown -> {
+    // Every fresh press starts at repeat zero, and that is the reliable place to start again.
+    if (event.nativeKeyEvent.repeatCount == 0) held[0] = false
+    if (!held[0] && event.nativeKeyEvent.repeatCount > 0) {
+        held[0] = true
+        onHold()
+    }
+    true
+}
+
+KeyEventType.KeyUp -> {
+    if (!held[0]) onClick()
+    held[0] = false
+    true
+}
+```
+
+Two decisions in there are worth copying. The click fires on key up, not key down, so a hold does not also count as a press. And `held` is a plain `booleanArrayOf`, not Compose state: nothing renders from it, it is written inside a key callback, and its only job is to remember until the key comes back up that this press was a hold.
+
+The reset on `repeatCount == 0` is there because of the next problem.
+
+## The release that arrives in the wrong window
+
+A hold opens a menu, and the menu is its own window. The key is still down, so the window it opened receives the release. That release lands on whatever has just taken focus and chooses it, which means one gesture would open a menu and pick its first line.
+
+`ignoreStrayRelease` is a modifier for the opened window. It uses `onPreviewKeyEvent`, because the stray release has to be stopped before it reaches the focused row, not after. It lets a release through only when it saw the matching press:
+
+```kotlin
+KeyEventType.KeyDown -> {
+    if (event.nativeKeyEvent.repeatCount == 0) pressed[0] = true
+    !pressed[0]
+}
+KeyEventType.KeyUp -> !pressed[0]
+```
+
+The repeat check matters here too. The hold that opened the window keeps repeating into it, and counting a repeat as a press would arm the release this modifier exists to stop.
+
+## Menu and Info are one request
+
+Remotes disagree about which key means "options". Some have an Info key, some have a Menu key, a keyboard plugged into the stick has a context menu key, and a Google TV remote has none of those. In `holdable`, Info and Menu are the same request as a hold: one press, on the way down, and the release is swallowed.
+
+Pointer devices get their own modifier, `secondaryPress`: a right click, the keyboard's menu key, or Shift and F10, taken before the clickable so it never sees the start of a press. That is for a phone, a tablet or a Chromebook with a mouse. On a TV the Menu key goes through `holdable`.
+
+The remote that has none of those keys is the one that taught me the rule I now apply to every key: nothing may work only through a key some remotes lack. TMPlayer has a "Player actions without a key" table, and each row in it has a path that uses the arrows and OK alone: the row's Subtitles button for the CC key, the More menu's Open in another app for a held Menu, a Back for Stop. A test, `PlayerKeyFallbackTest`, holds that list, so a new key binding without a fallback fails in CI instead of in someone's living room. The [Android TV page](https://tmplayer.org/android-tv/) on the site covers the user side.
+
+## One table says who owns each key
+
+Back means "leave" in one place, "go up a level" in another, and "close the panel" in a third. When two screens claim the same key, the bug shows up as a key that does two things. So the repo has a table in `docs/agents/tv-keys.md`, with one row per key (Menu, Info, Long OK, Back, Search, CC and Audio, Page and Channel, Play and Stop, Left and Right held) and one column per context: the top bar, a tile, a long list, the Settings pane, the player with its row down, the player with its row up, and the player's panels. The last column is the fallback for a remote that lacks the key.
+
+A table in a markdown file goes stale, so a test reads the source. `TvKeyOwnershipTest` runs under Robolectric with a television configuration and has three kinds of check. A tile is composed and driven with real key events. The player cannot be started under Robolectric, because the activity is about ten thousand lines, so its cells read its source text instead. And a scan walks every `.kt` file under `app/src/main` and `ui/src/shared` and lists which files mention each key:
+
+```kotlin
+private fun claimants(pattern: String): List<String> {
+    val regex = Regex(pattern)
+    return roots.flatMap { root ->
+        root.walkTopDown()
+            .filter { it.isFile && it.extension == "kt" && regex.containsMatchIn(it.readText()) }
+            .map { it.name }.toList()
+    }.distinct().sorted()
+}
+```
+
+The assertions are then plain lists. Search is `listOf("BrowseScreen.kt", "MainActivity.kt")`, and nothing else. A third file that starts binding Search fails the test, and the failure message is the instruction: add the file to the table with its context first, then to the test. The same goes for Menu, Info, Page, Channel and Stop. It is a blunt check. It will not tell you the two bindings conflict, only that a new one exists, and that is exactly the moment to read the table.
+
+## Back is a stack, and so is the pause
+
+Two smaller rules came out of the same table. In the player, Back with the row down leaves, and Back with the row up puts the row down, so the next Back leaves. After ten seconds paused on a TV, the row goes away and a small "Paused" mark takes its place, and any key that is not a media key only brings the row back. Without that, the key you press to wake the screen is also a Back, an arrow that seeks, or an OK that resumes. Both are source-reading tests in `TvKeyOwnershipTest`, because the activity is where the rules live.
+
+## What I would do differently
+
+I would write the table before the second screen, not after the fifth. The scan test is cheap, and every key I bound before it existed was a key I had to check by hand against every other screen.
+
+I would also trust events over gestures on a television from the start. Compose's gesture helpers are built for fingers, and the semantics I add (`onClick`, `onLongClick`, a merged button role) describe the gestures to a screen reader without performing them. The key handler is what a remote actually drives.
+
+The rest of the player's TV work, including the focus rules for the engine chip and the settings pane, is in the [TMPlayer 1.27 post](/blog/tmplayer-1-27-cast-proxies-tv-bar). The streaming side is in [Play a Telegram video before it finishes downloading](/blog/telegram-video-before-it-finishes-downloading).
+
+<PostFooter slug={slug} />

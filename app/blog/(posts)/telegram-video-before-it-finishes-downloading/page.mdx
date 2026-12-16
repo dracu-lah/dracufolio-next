@@ -221,4 +221,6 @@ The `DataSource` does three jobs: it talks to TDLib, it tracks what is on disk, 
 
 The timeouts are guesses that survived. One second between polls, 60 seconds before a stalled read gives up, 120 seconds for an open: no measurement chose those, and a slow stick on hotel wifi deserves something that adapts instead. The one decision I would keep unchanged is making destructive behaviour a named pure function. `Reload.plan` decides between reloading in place and throwing the cached copy away, and it never throws away a video the viewer asked to keep. That rule is a one-line `when` branch, and it says at the call site what a press is about to do, which the `if` buried in a click listener never did.
 
+When the bytes arrive but the picture does not, the decoder side is in [A Media3 decoder fallback that never loops](/blog/media3-decoder-fallback-remedy-ladder).
+
 <PostFooter slug={slug} />

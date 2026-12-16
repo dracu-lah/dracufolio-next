@@ -1,0 +1,63 @@
+import { PostHeader, PostFooter } from "@/components/blog/PostChrome";
+import { postMetadata } from "@/lib/blog";
+
+export const slug = "media3-decoder-fallback-remedy-ladder";
+export const metadata = postMetadata(slug);
+
+<PostHeader slug={slug} />
+
+A cheap Android TV stick will say yes to a format its decoder cannot play, and then show black with sound, or freeze while the sound goes on. Media3 and ExoPlayer give you decoder fallback, but they do not decide what to try next, in what order, or when to stop. This post is about the part I wrote on top: a small, pure Kotlin class in [TMPlayer](https://tmplayer.org/troubleshooting/sound-without-picture/) that changes one thing at a time, never loops, and remembers what worked.
+
+It is from my own app, GPL-3.0 ([source on GitHub](https://github.com/dracu-lah/TMPlayer)). It plays the videos already in your own Telegram chats and hosts or finds no media of its own ([lawful use](https://tmplayer.org/legal/)). The streaming side, which is a different problem, is in [Play a Telegram video before it finishes downloading](/blog/telegram-video-before-it-finishes-downloading).
+
+## What Media3 already does
+
+The renderers are `NextRenderersFactory`'s: Media3's `DefaultRenderersFactory` plus the FFmpeg renderers from NextLib. The order is the device's MediaCodec renderer first, the FFmpeg extension right behind it (`EXTENSION_RENDERER_MODE_ON`, with Media3's decoder fallback on). Media3 hands each track to the renderer that reports it best supported, so the common cases need no setting. A format the device has no decoder for goes to the extension, and so does one the hardware decoder refuses as beyond its capabilities.
+
+Media3 has MIME types for only some old codecs, so for the rest the source names the decoder in the MIME type, `video/x-ffmpeg-<decoder>` or `audio/x-ffmpeg-<decoder>`, with the container's extra data in the format's initialization data.
+
+The gap is the decoder that claims the format, starts, and then fails or chokes. Nothing in the renderer mapping moves the track away from it.
+
+## One change per step
+
+The ladder reads evidence and returns an action. It lives in the shared `core` module, in `RemedyLadder.kt`, with no Android types, so its tests run on the JVM (`RemedyLadderTest`). Hard evidence lets it hop by itself:
+
+- a decoder error, or no decoder for the format
+- sound without a picture: 4 seconds on a hardware decoder, 10 on software, 3 more after a seek (`FirstFrameWatch`)
+- a picture that stopped while the sound goes on, after 3 seconds (`FrozenOutputWatch`)
+- a failed audio output
+- the viewer pressing "Report stutter" or "Picture looks wrong"
+
+Soft evidence, such as a stutter verdict, only offers a one-tap chip, once per video. A source that stalls changes nothing, since another decoder would wait just the same.
+
+Each remedy changes exactly one thing, so a result can be blamed on it. The first rung reloads at the same place, leaves the failing decoder's name out of the codec list, turns MediaCodec async queueing on and turns tunneled playback off. The second is the app's FFmpeg video decoder. Audio has its own rungs: the FFmpeg audio decoder with PCM out, then passthrough off. The last one asks the person, through a status sheet with Try the other decoder and Open in another app.
+
+## It must never loop
+
+Retry logic that can bounce between two paths is worse than none. The rules are constants and one set check:
+
+```kotlin
+const val MAX_HOPS = 3          // automatic hops per video
+const val PROBATION_MS = 1_500L // no hop this soon after another
+const val WORKED_MS = 60_000L   // clean play that makes a path the class's start
+```
+
+At most three automatic hops per video, one per level (decoder, software, sound, and the other engine only in a build that has one). A hop to a path already visited is refused. The next hop waits 1.5 seconds after the last. The path itself is a value, `RemedyPath`, and a hop only moves away from the default, so it cannot return to one it left. A video with no picture after a hop ends in the sheet, never in sound over black. And the viewer's choices win: a picked decoder, a set tunneling mode, or the setting "Never switch by itself", after which hard evidence offers instead of acting.
+
+## Remembering a class of video
+
+A fix that works once should work first next time. `RemedyMemory` keys it by a class of video, never by a title or a file id: the chipset, the Android version, the picture's kind (codec, bit depth, size and rate bucket), the codec profile, the container family and the audio codec, written like `sun50iw6p1/28/hevc:10:1080:30/2/mkv/eac3`.
+
+A remedy that played 60 seconds clean becomes that class's start, so the next video of the class opens on it with no wait and no stutter. A remedy that failed on two different videos is skipped, and tried again after an app update. One native crash in a class starts its next video on software. The store is one bounded text line: 200 classes, counts capped, entries unseen for 180 days dropped, bad lines skipped. A parser for text the app wrote itself still gets a garbage test.
+
+## What it costs
+
+On a 1 GB TV stick, the ladder must not be the thing that makes playback slow. One sampler tick a second runs only while a picture someone can see is playing. It stops once the first frame has come and the path has played clean for the stable time, runs again for 15 seconds after a seek, and does nothing for a paused player, background audio or a released player.
+
+## What I would do differently
+
+I would pin the order of the renderers with a test from day one. It is now covered by `PcmOnlyOutputProviderTest`, but whether a given format reaches the extension on a real chip is only provable on that chip, and I keep a test matrix of real devices for it. A pure class gets you the rules. It does not get you the hardware.
+
+For the user side of the same feature, see the guides on [sound without a picture](https://tmplayer.org/troubleshooting/sound-without-picture/) and [a video that stutters](https://tmplayer.org/troubleshooting/video-stutters/). For how the remote reaches the engine chip and the status sheet, see [the TV remote post](/blog/android-tv-remote-keys-compose).
+
+<PostFooter slug={slug} />
