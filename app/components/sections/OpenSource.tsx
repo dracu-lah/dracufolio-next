@@ -31,7 +31,7 @@ const items: Item[] = [
     href: "/projects/sukkiri-launcher",
     internal: true,
     description:
-      "Minimal Android launcher in plain Java, about 88 KB, with no ads, no analytics and no internet permission.",
+      "Minimal Android launcher in plain Java, under 100 KB (a 91,928 byte APK), with no ads, no analytics and no internet permission.",
     meta: "Java · Android · GPL-3.0",
   },
   {
