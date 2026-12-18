@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { GetProjectsAPI } from "@/services/api";
 import { SITE_URL, absolute } from "@/lib/seo";
 import { locations } from "@/data/locations";
+import { services } from "@/data/services";
 import { publishedPosts } from "@/data/posts";
 import { hasNotes } from "@/data/notes";
 import { CONTENT_DATES, asDate } from "@/data/updated";
@@ -37,6 +38,13 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
       lastModified: asDate(CONTENT_DATES.hire),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: asDate(CONTENT_DATES.services),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: services.map((s) => absolute(`/services/${s.slug}.jpg`)),
     },
     {
       url: `${SITE_URL}/projects`,
@@ -92,6 +100,14 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     return 0.6;
   };
 
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${SITE_URL}/services/${service.slug}`,
+    lastModified: asDate(CONTENT_DATES.services),
+    changeFrequency: "monthly",
+    priority: 0.8,
+    images: [absolute(`/services/${service.slug}.jpg`)],
+  }));
+
   const locationRoutes: MetadataRoute.Sitemap = locations.map((location) => ({
     url: `${SITE_URL}/hire/${location.slug}`,
     lastModified: asDate(CONTENT_DATES.locations),
@@ -117,6 +133,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 
   return [
     ...staticRoutes,
+    ...serviceRoutes,
     ...locationRoutes,
     ...projectRoutes,
     ...postRoutes,

@@ -59,6 +59,7 @@ Also known as: Nevil Krishna, nevil.dev
 - [Email](mailto:${EMAIL}): ${EMAIL}
 - [Website](${SITE_URL}): the portfolio and everything below
 - [Hire page](${SITE_URL}/hire): what he builds and what it costs
+- [Services](${SITE_URL}/services): the six jobs he is hired for, one page each
 - [Projects](${SITE_URL}/projects): every project, with screenshots and source links
 - [Blog](${SITE_URL}/blog): long posts on how the projects work
 - [Open source](${SITE_URL}/open-source): libraries and tools he publishes
@@ -82,7 +83,10 @@ const servicesSection = () => `
 ## Services
 
 ${services
-  .map((service) => `- ${service.title}: ${service.blurb}`)
+  .map(
+    (service) =>
+      `- [${service.title}](${SITE_URL}/services/${service.slug}): ${service.blurb}`,
+  )
   .join("\n")}
 
 Pricing: quoted per project after a short call. No fixed price list.

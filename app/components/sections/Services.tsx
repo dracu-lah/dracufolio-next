@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/common/Reveal";
 import { Squircle } from "@/components/ui/squircle";
 import Icon3D from "@/components/motion/Icon3D";
@@ -77,7 +78,7 @@ const Services = ({ heading = "What I build" }: { heading?: string }) => {
                 */}
                 <SpotlightCard radius={220} cornerRadius={0} className="h-full">
                   <div
-                    className={`flex h-full flex-col gap-5 p-6 md:p-8 ${
+                    className={`relative flex h-full flex-col gap-5 p-6 md:p-8 ${
                       i > 0 ? "border-t border-border md:border-t-0" : ""
                     } ${isLeftColumn ? "md:border-r md:border-border" : ""} ${
                       !isLastRow ? "md:border-b md:border-border" : ""
@@ -88,7 +89,12 @@ const Services = ({ heading = "What I build" }: { heading?: string }) => {
                     </Icon3D>
                     <div className="flex flex-col gap-2">
                       <h3 className="font-display text-xl font-bold tracking-tight">
-                        {service.title}
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="after:absolute after:inset-0 hover:text-accent"
+                        >
+                          {service.title}
+                        </Link>
                       </h3>
                       <p className="text-base leading-relaxed text-muted-foreground">
                         {service.blurb}

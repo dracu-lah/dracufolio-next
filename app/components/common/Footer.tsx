@@ -28,6 +28,7 @@ import { locations } from "@/data/locations";
 
 const pages = [
   { href: "/hire", label: "Hire me" },
+  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/open-source", label: "Open Source" },
