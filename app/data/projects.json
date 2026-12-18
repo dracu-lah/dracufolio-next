@@ -132,11 +132,11 @@
     "id": "5c2e9a17d03b84f6a1e7",
     "slug": "sukkiri-launcher",
     "title": "Sukkiri Launcher",
-    "description": "Minimal Android launcher under 100 KB (91,928 byte APK) with low RAM use. No ads, no analytics, no internet permission.",
+    "description": "Minimal Android launcher under 100 KB (71,000 byte APK) with low RAM use. No ads, no analytics, no internet permission.",
     "tagline": "A plain black home screen and an app list, in under 100 KB, with no internet permission.",
     "longDescription": [
       "Sukkiri Launcher is a minimal Android launcher, and the whole APK is under 100 KB. The home screen is black with the clock, the date, how far through the year and the day you are, the battery and a phone shortcut. Under it is an app list with search and an A to Z index. It has no ads, no analytics and no internet permission.",
-      "It is written in plain Java on the framework's own views, with no Gradle, no AndroidX and no third-party library, and it draws with software rendering. The APK is under 100 KB (91,928 bytes) and it runs on Android 5.0 and up. In a settled memory comparison on one phone (median of five cold starts, second dumpsys meminfo sample) it held 18.6 MB of PSS, against 25.3 to 76.1 MB for KISS, Olauncher, Unlauncher, uLauncher and Kvaesitso.",
+      "It is written in plain Java on the framework's own views, with no Gradle, no AndroidX and no third-party library, and it draws with software rendering. The APK is under 100 KB (71,000 bytes) and it runs on Android 5.0 and up. In a settled memory comparison on one phone (median of five cold starts, second dumpsys meminfo sample) it held 18.6 MB of PSS, against 25.3 to 76.1 MB for KISS, Olauncher, Unlauncher, uLauncher and Kvaesitso.",
       "It is GPL-3.0 and independent of any other launcher. The site is sukkirilauncher.com, the APK is on the GitHub releases page, and a Play Store listing is coming soon."
     ],
     "features": [

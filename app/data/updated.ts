@@ -9,7 +9,7 @@ export const CONTENT_DATES = {
   home: "2026-12-07",
   hire: "2026-12-07",
   locations: "2026-11-20",
-  projects: "2026-12-16",
+  projects: "2026-12-19",
   about: "2026-12-07",
   openSource: "2026-12-16",
   blog: "2026-12-16",

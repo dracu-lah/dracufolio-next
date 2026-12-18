@@ -38,8 +38,9 @@ export const posts: Post[] = [
     title: "Sukkiri Launcher: an Android launcher under 100 KB, and how its RAM compares",
     seoTitle: "Sukkiri Launcher: a low RAM Android launcher under 100 KB",
     description:
-      "An Android launcher under 100 KB (91,928 bytes) with no ads, analytics or internet permission, and its settled RAM next to KISS, Olauncher and Kvaesitso.",
+      "An Android launcher under 100 KB (71,000 bytes) with no ads, analytics or internet permission, and its settled RAM next to KISS, Olauncher and Kvaesitso.",
     date: "2026-12-16",
+    updated: "2026-12-19",
     tags: ["Android", "Java", "Open Source", "Performance"],
     readingMinutes: 4,
     image: "/appwrite/projects/sukkiri-launcher-og.png",
