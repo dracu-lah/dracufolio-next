@@ -115,7 +115,6 @@ const nextConfig: NextConfig = {
       { source: "/review", destination: GOOGLE_REVIEW_URL, statusCode: 308 },
       { source: "/reviews", destination: GOOGLE_MAPS_URL, statusCode: 308 },
       { source: "/hire-me", destination: "/hire", statusCode: 308 },
-      { source: "/services", destination: "/hire", statusCode: 308 },
       { source: "/freelance", destination: "/hire", statusCode: 308 },
       { source: "/blog/feed", destination: "/feed.xml", statusCode: 308 },
       { source: "/rss", destination: "/feed.xml", statusCode: 308 },

@@ -13,6 +13,7 @@ export const CONTENT_DATES = {
   about: "2026-12-07",
   openSource: "2026-12-16",
   blog: "2026-12-16",
+  services: "2026-12-19",
 } as const;
 
 export const asDate = (iso: string) => new Date(`${iso}T00:00:00Z`);

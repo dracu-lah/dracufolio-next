@@ -72,3 +72,6 @@ export const services: Service[] = [
 ];
 
 export const serviceTypes = services.map((s) => s.serviceType);
+
+export const serviceBySlug = (slug: string) =>
+  services.find((service) => service.slug === slug);
