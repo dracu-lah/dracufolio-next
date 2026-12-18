@@ -50,7 +50,7 @@ export const posts: Post[] = [
     title: "Android TV remote keys in Compose: long press, stray releases and key ownership",
     seoTitle: "Android TV D-pad keys in Compose: long press and focus",
     description:
-      "How a Compose app handles an Android TV remote: a long press from key events, the release that lands in the wrong window, and a test that says who owns each key.",
+      "How a Compose app handles an Android TV remote: a long press from key events, a release that lands in the wrong window, and a test for who owns each key.",
     date: "2026-12-16",
     tags: ["Kotlin", "Jetpack Compose", "Android TV", "D-pad", "Testing"],
     readingMinutes: 6,
@@ -62,7 +62,7 @@ export const posts: Post[] = [
     title: "A Media3 decoder fallback that never loops: a remedy ladder for cheap Android TV sticks",
     seoTitle: "Media3 decoder fallback on Android TV: a remedy ladder",
     description:
-      "ExoPlayer falls back to FFmpeg, but not when a decoder claims a format and fails. A pure Kotlin ladder with three hops, a probation time and a memory of what worked.",
+      "ExoPlayer falls back to FFmpeg, but not when a decoder claims a format and fails. A Kotlin ladder with three hops, a probation time and a memory of what worked.",
     date: "2026-12-16",
     tags: ["Kotlin", "Media3", "ExoPlayer", "Android TV", "FFmpeg"],
     readingMinutes: 6,

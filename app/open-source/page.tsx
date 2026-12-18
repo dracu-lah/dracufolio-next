@@ -11,7 +11,7 @@ const description =
   "Open source by Nevil Krishna K: TMPlayer, TapTL, LangSync, Resume Builder, an animated login page, Sway dotfiles, a Gmail cleanup CLI and a Cloudflare guide.";
 
 export const metadata = pageMetadata({
-  title: "Open Source",
+  title: "Open Source Projects: Android TV, CLI and React",
   description,
   path: "/open-source",
   keywords: [

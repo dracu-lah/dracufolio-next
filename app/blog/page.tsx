@@ -19,7 +19,7 @@ const description =
   "Notes from real work by Nevil Krishna K, a full stack developer in Thrissur: Android and Media3, Next.js on Cloudflare Workers, React and SEO.";
 
 export const metadata = pageMetadata({
-  title: "Blog",
+  title: "Blog: Next.js, Cloudflare and Android",
   description,
   path: "/blog",
   keywords: [
