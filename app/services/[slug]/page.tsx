@@ -281,7 +281,7 @@ const ServicePage = async ({ params }: { params: Promise<Params> }) => {
               <li key={other.slug}>
                 <Link
                   href={`/services/${other.slug}`}
-                  className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-base text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-accent"
+                  className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-base text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-accent"
                 >
                   {other.title}
                   <ArrowRight className="size-5 shrink-0" />
@@ -291,7 +291,7 @@ const ServicePage = async ({ params }: { params: Promise<Params> }) => {
             <li>
               <Link
                 href="/hire/thrissur"
-                className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-base text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-accent"
+                className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-base text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-accent"
               >
                 Developer in Thrissur
                 <ArrowRight className="size-5 shrink-0" />
